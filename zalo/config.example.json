@@ -1,0 +1,5 @@
+{
+  "groupId": "<ID nhóm Zalo>",
+  "model": "sonnet",
+  "timeoutMin": 40
+}
