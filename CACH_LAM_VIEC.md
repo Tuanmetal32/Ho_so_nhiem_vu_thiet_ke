@@ -23,7 +23,7 @@ Các yêu cầu đã được người phụ trách nêu, áp dụng cho mọi h
 - Không để chữ ký đứng một mình. Điều cuối và khối chữ ký đi cùng nhau.
 - Không để khoảng trắng lớn. Chỉnh khoảng cách dòng để trang gần đầy đến lề dưới 2 cm. Giãn dòng vừa phải, không giãn quá mức.
 - STT trong bảng căn giữa.
-- Không còn nền vàng (`w:highlight`) trong bản gửi.
+- Không còn nền vàng (`w:highlight`) trong bản gửi. Trước khi gửi, quét toàn bộ `w:highlight` và `w:shd` màu vàng trong `word/document.xml` và không gửi nếu còn.
 - Kiểm tra bằng LibreOffice (chuyển sang PDF, đọc số trang và vị trí từng đoạn). Word có thể hiển thị khác một chút nên người dùng xác nhận lần cuối.
 
 ## 5. Gửi file vào nhóm
@@ -35,3 +35,7 @@ Các yêu cầu đã được người phụ trách nêu, áp dụng cho mọi h
 - Khi người phụ trách bảo làm việc trong một nhóm Zalo thì phải nối bot vào nhóm đó (xem skill quy-tac-zalo-nhom).
 - Chữ nhỏ (f_13) trong các tin nhóm, xưng "em", gọi "mọi người".
 - Không gửi thông tin nhạy cảm (mật khẩu, số tài khoản, CCCD, OTP) vào nhóm.
+
+## 7. Không bôi vàng trong file kết quả
+- File gửi nhóm (`03. Ket qua`) không có chữ bôi vàng. Nền vàng chỉ dùng để đánh dấu khi làm việc nháp, phải gỡ trước khi gửi.
+- Kiểm tra bằng cách đếm `w:highlight` trong `word/document.xml` của bản gửi, kết quả phải bằng 0.
