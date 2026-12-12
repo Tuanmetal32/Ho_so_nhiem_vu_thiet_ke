@@ -11,6 +11,8 @@
 - Đọc Excel đầu vào: bỏ qua dòng, cột và sheet ẩn (`doc_o.py`, kiểm tra trạng thái ẩn trước khi dùng).
 - Không tự suy đoán số liệu. Thiếu số liệu thì hỏi lại trong nhóm và nêu rõ mục nào còn trống.
 - Mọi số liệu phải truy được về một ô cụ thể trong file gốc (ghi tên sheet và ô).
+- LUÔN đối chiếu với file Excel người dùng gửi (sheet "Tổng mức đầu tư"). Dùng cột GIÁ TRỊ SAU THUẾ (cột J), không dùng cột trước thuế (H), trừ khi người dùng yêu cầu khác.
+- Chỉ lấy các dòng hiển thị (bỏ dòng ẩn). Ví dụ với Lưu Khê: khảo sát địa hình (3.1) cộng nhà tạm khảo sát (3.2), lập BCKTKT (3.3), thẩm tra BCKTKT (3.4), phí thẩm định dự án (4.2).
 
 ## 3. Đối chiếu tổng dự toán
 - Cộng các mục từ ô đã kiểm tra, ghi rõ tổng trước khi làm tròn.
@@ -22,11 +24,14 @@ Các yêu cầu đã được người phụ trách nêu, áp dụng cho mọi h
 - Không để bảng tách sang hai trang. Mỗi bảng giữ trọn một trang (`cantSplit` và `keepNext`).
 - Không để chữ ký đứng một mình. Điều cuối và khối chữ ký đi cùng nhau.
 - Không để khoảng trắng lớn. Chỉnh khoảng cách dòng để trang gần đầy đến lề dưới 2 cm. Giãn dòng vừa phải, không giãn quá mức.
-- STT trong bảng căn giữa.
+- STT trong bảng căn giữa ở TẤT CẢ các dòng, kể cả dòng tiêu đề.
 - Không còn nền vàng (`w:highlight`) trong bản gửi. Trước khi gửi, quét toàn bộ `w:highlight` và `w:shd` màu vàng trong `word/document.xml` và không gửi nếu còn.
 - Kiểm tra bằng LibreOffice (chuyển sang PDF, đọc số trang và vị trí từng đoạn). Word có thể hiển thị khác một chút nên người dùng xác nhận lần cuối.
 
 ## 5. Gửi file vào nhóm
+- Trước khi gửi, kiểm tra công việc đang mở trong `du_an/.state.json` (`active`). File gửi phải thuộc đúng công việc đang mở, và lời nhắn phải nêu đúng tên dự án.
+- Nếu người dùng đã chuyển sang dự án khác thì dừng gửi, báo lại và chờ xác nhận.
+
 - Đặt yêu cầu JSON vào `du_an/.lenh/` với `{"viec":"gui_file","file":"<đường dẫn tương đối>","msg":"<lời nhắn>"}`. Bot gửi qua kết nối đang chạy.
 - Bot không báo lỗi gửi thì coi là đã gửi. Người dùng xác nhận hiển thị trong nhóm.
 - Nhắn chữ vào nhóm: `{"viec":"noi","text":"..."}`.
